@@ -1,0 +1,89 @@
+﻿@model List<Cubo>
+
+
+<h1 style="color:peru">
+   Carrito
+</h1>
+
+<p>
+    <a asp-controller="Cubos" asp-action="Cubos">Volver</a>
+</p>
+@if (Context.Session.GetString("IDSCUBOS") == null)
+{
+    <h1 style="color:red">
+        No hay cubos en el carrito
+    </h1>
+}
+
+<h2 style="color:red">@ViewBag.MENSAJE</h2>
+
+@if (Model != null)
+{
+    <form method="post" asp-action="Comprar">
+
+
+    <table class="table table-dark">
+        <thead>
+            <tr>
+                <th>
+                    Id
+                </th>
+                <th>
+                    Nombre
+                </th>
+                <th>
+                    Marca
+                </th>
+                <th>
+                    Modelo
+                </th>
+                <th>Precio</th>
+                <th>Imagen</th>
+            </tr>
+        </thead>
+        <tbody>
+                @{
+                    int i = 0;
+                }
+                @foreach (var item in Model)
+                {
+                        <tr>
+                            <td>@item.IdCubo</td>
+                            <td>@item.Nombre</td>
+                            <td>@item.Marca</td>
+                            <td>@item.Modelo</td>
+                            <td>@item.Precio</td>
+                            <td>
+                                <img src="~/images/@item.Imagen" style="width:40px; height:40px" />
+                            </td>
+                            <td>
+                                <input type="hidden" name="cubos[@i].IdCubo" value="@item.IdCubo"/>
+                                <select name="cubos[@i].Cantidad" data-idCubo="@item.IdCubo">
+                                    @for(int j = 1; j<= 10; j++)
+                                    {
+                                        <option value="@j">
+                                            @j
+                                        </option>
+                                    }
+                                </select>
+                            </td>
+                            <td>
+                                <a asp-controller="Cubos" asp-action="EliminarCarrito" asp-route-ideliminar="@item.IdCubo">
+                                    Eliminar del carrito
+                                </a>
+                            </td>
+                        </tr>
+                    i++;
+                }
+                </tbody>
+           </table>
+    
+            <button class="btn btn-primary">
+                Comprar
+            </button>
+    </form>
+}
+else
+{
+    <h2>No hay Cubos</h2>
+}

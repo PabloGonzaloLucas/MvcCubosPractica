@@ -1,0 +1,74 @@
+﻿@model List<Cubo>
+@{
+
+    List<Cubo> favoritos = memoryCache.Get<List<Cubo>>("FAVORITOS");
+}
+
+<h1>Session Cubos List</h1>
+
+<p>
+    <a asp-controller="Cubos"
+    asp-action="Carrito">
+        Carrito
+    </a> 
+</p>
+<p>
+    <a asp-controller="Cubos" asp-action="CubosFavoritos">
+        Favoritos
+    </a>
+</p>
+
+<p>
+    <a asp-controller="Cubos" asp-action="Create">
+        Crear
+    </a>
+</p>
+<h4>@ViewData["MENSAJE"]</h4>
+
+<ul>
+    @foreach(Cubo cubo in Model)
+    {
+        <li>
+            <span>
+                @cubo.Nombre
+            </span>
+            <p>@(cubo.Marca + " " +cubo.Modelo + " " +cubo.Precio + "€")</p>
+            <img src="~/images/@cubo.Imagen" style="width:70px; height:70px"/>
+
+            
+            <a asp-controller="Cubos" asp-action="AddCarrito" asp-route-idCubo="@cubo.IdCubo">
+                Añadir al carrito
+            </a>
+            @if (favoritos == null)
+            {
+                <a asp-controller="Cubos" asp-action="AddFavorito" asp-route-idfavorito="@cubo.IdCubo">
+                    Añadir Favorito
+                </a>
+            }
+            else
+            {
+                Cubo cuboFav = favoritos.Find(c => c.IdCubo == cubo.IdCubo);
+                if (cuboFav == null)
+                {
+                    <a asp-controller="Cubos" asp-action="AddFavorito" asp-route-idfavorito="@cubo.IdCubo">
+                        Añadir Favorito
+                    </a>
+                }
+                else
+                {
+                    <a asp-controller="Cubos" asp-action="EliminarFavorito" asp-route-idfavorito="@cubo.IdCubo">
+                        Eliminar Favorito
+                    </a>
+                }
+            }
+
+            <a asp-controller="Cubos" asp-action="Editar" asp-route-idCubo="@cubo.IdCubo">
+                Editar
+            </a>
+            <a asp-controller="Cubos" asp-action="Details" asp-route-idCubo="@cubo.IdCubo">
+                Details
+            </a>
+           
+        </li>
+    }
+</ul>
